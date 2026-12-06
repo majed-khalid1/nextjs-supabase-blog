@@ -2,8 +2,10 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 
 export async function GET(request) {
-  const { searchParams, origin } = new URL(request.url);
-
+  const requestUrl = new URL(request.url);
+  const searchParams = requestUrl.searchParams;
+  const origin = new URL(process.env.NEXT_PUBLIC_SITE_URL || requestUrl.origin)
+    .origin;
   const code = searchParams.get("code");
 
   if (code) {
