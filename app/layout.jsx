@@ -2,7 +2,7 @@ import { Roboto, Roboto_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-
+import { Suspense } from "react";
 const robotoSans = Roboto({
   variable: "--font-roboto-sans",
   subsets: ["latin"],
@@ -26,7 +26,9 @@ export default function RootLayout({ children }) {
       >
         <div className="min-h-dvh bg-zinc-200 text-zinc-950">
           <div className="mx-auto flex min-h-dvh w-full max-w-[1100px] flex-col border-x border-zinc-300 bg-white">
-            <Header />
+            <Suspense fallback={<p>Loading...</p>}>
+              <Header />
+            </Suspense>
 
             <main className="flex flex-1 flex-col px-4 py-8 sm:px-6 sm:py-10">
               {children}

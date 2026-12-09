@@ -29,17 +29,16 @@ export const PostList = async () => {
           key={post.id}
           className="flex flex-col rounded-xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow"
         >
-          {/* Post title */}
-          <p className="mb-2 text-sm font-medium text-zinc-500">
-            Post #{post.id}
-          </p>
-
           <Link
             href={`/posts/${post.id}`}
             className="text-xl font-semibold text-zinc-900 hover:text-blue-600"
           >
             {post.title}
           </Link>
+
+          <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">
+            {post.body}
+          </p>
 
           {/* Edit + Delete */}
           <div className="mt-auto flex items-center justify-center gap-2 pt-6">
