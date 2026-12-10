@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-
+import Link from "next/link";
 const RecentlyViewedPosts = async () => {
   const cookiesStore = await cookies();
 
@@ -9,10 +9,12 @@ const RecentlyViewedPosts = async () => {
     <div>
       <h2>Recently Viewed Posts</h2>
 
-      <ul>
+      <ul className="space-y-2">
         {recentlyViewedPosts ? (
           JSON.parse(recentlyViewedPosts.value).map((post, index) => (
-            <li key={`${post.id}-${index}`}>{post.title}</li>
+            <li className="hover:text-blue-700" key={`${post.id}-${index}`}>
+              <Link href={`/posts/${post.id}`}>{post.title}</Link>
+            </li>
           ))
         ) : (
           <p>No recently viewed posts.</p>
